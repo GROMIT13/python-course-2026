@@ -16,6 +16,7 @@
         (pkgs.python3.withPackages (pypkgs:
           with pypkgs; [
             numpy
+            pytest
           ]))
 
         #LSP
