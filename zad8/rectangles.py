@@ -20,7 +20,6 @@ class Rectangle:
         return f"Rectangle({self.pt1.x}, {self.pt1.y}, {self.pt2.x}, {self.pt2.y})"
 
     def __eq__(self, other):  # obsługa rect1 == rect2
-        Rectangle._is_rectangle(other)
         return self.pt1 == other.pt1 and self.pt2 == other.pt2
 
     def __ne__(self, other):  # obsługa rect1 != rect2
