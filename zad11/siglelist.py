@@ -50,29 +50,50 @@ class SingleList:
         if self.head == self.tail:
             self.head = self.tail = None
             self.length -= 1
-            return;
+            return node;
 
         while(node.next != self.tail):
             node = node.next
 
         self.tail = node
+        node = self.tail.next
         self.tail.next = None
         self.length -= 1
-        return self
+        return node
 
         # Zwraca cały węzeł, skraca listę.
         # Dla pustej listy rzuca wyjątek ValueError.
 
     def join(self, other):   # klasy O(1)
-        self.length + other.length
+        if self is other:
+            return self
+        if other.is_empty():
+            return self;
         if self.is_empty():
+            self.length = other.length
             self.head = other.head
             self.tail = other.tail
-            
+            other.clear()
+            return self
 
+        self.length += other.length
+        self.tail.next = other.head
+        self.tail = other.tail 
+        other.clear()
+        return self
 
         # Węzły z listy other są przepinane do listy self na jej koniec.
         # Po zakończeniu operacji lista other ma być pusta.
 
-    def clear(self): pass   # czyszczenie listy
+    def clear(self):   # czyszczenie listy
+        self.head = None
+        self.tail = None
+        self.length = 0
 
+    def to_array(self):
+        arr = []
+        node = self.head
+        while node is not None:
+            arr.append(node.data)
+            node = node.next
+        return arr
