@@ -17,6 +17,8 @@
           with pypkgs; [
             numpy
             pytest
+            pygame
+            moderngl
           ]))
 
         #LSP
