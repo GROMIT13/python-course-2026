@@ -19,6 +19,7 @@
             pytest
             pygame
             moderngl
+            pillow
           ]))
 
         #LSP
