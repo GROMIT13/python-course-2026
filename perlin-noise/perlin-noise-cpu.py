@@ -1,3 +1,4 @@
+import sys
 import math
 import random
 import numpy as np
@@ -42,11 +43,11 @@ def calc_pixel_value(matrix, chunk_size, pixel_x, pixel_y):
     d_to_point_vec = np.array([lerp_weigh_x-1,lerp_weigh_y-1])
 
 
-    ab_vec = lerp(np.dot(a_vec,a_to_point_vec),np.dot(b_vec, b_to_point_vec), smoothstep(lerp_weigh_x))
-    cd_vec = lerp(np.dot(c_vec, c_to_point_vec), np.dot(d_vec, d_to_point_vec), smoothstep(lerp_weigh_x))
-    out_vec = lerp(ab_vec, cd_vec, smoothstep(lerp_weigh_y))
-    out_vec = (out_vec + 1)/2
-    return math.floor(out_vec * 255)
+    ab_lerp = lerp(np.dot(a_vec,a_to_point_vec),np.dot(b_vec, b_to_point_vec), smoothstep(lerp_weigh_x))
+    cd_lerp = lerp(np.dot(c_vec, c_to_point_vec), np.dot(d_vec, d_to_point_vec), smoothstep(lerp_weigh_x))
+    out_lerp = lerp(ab_lerp, cd_lerp, smoothstep(lerp_weigh_y))
+    out_lerp = (out_lerp * math.sqrt(2))/2 + 0.5
+    return  max(0,min(255,math.floor(out_lerp * 255)))
 
 
 def generate_perlin(matrix: list, chunk_size: int):
@@ -54,7 +55,7 @@ def generate_perlin(matrix: list, chunk_size: int):
     image_width = cols * chunk_size
     image_height = rows * chunk_size
 
-    with open("out.pgm", "w") as file:
+    with open("perlin-noise-cpu.pgm", "w") as file:
         file.write(f"P2\n{image_width} {image_height}\n255\n")
         for y in range(image_height):
             file.write(
@@ -67,11 +68,15 @@ def generate_perlin(matrix: list, chunk_size: int):
     
 def generate_random_vector():
     # original Perlin algorithm for random vector with nonequal distribution
-    return np.array([random.random() * 2 - 1, random.random() * 2 - 1])
-
+    vec = np.array([random.random() * 2 - 1, random.random() * 2 - 1])
+    vec_length = math.sqrt((vec[0] ** 2 + vec[1] ** 2))
+    if vec_length == 0:
+        return np.array([0.0,1.0])
+    vec = np.array([vec[0]/vec_length, vec[1]/vec_length])
+    return vec
 
 def generate_vector_grid(chunks_x, chunks_y):
-    """Create matrix of random vectors
+    """Create matrix of random unit vectors
     matrix size is determined by chunk_size + 1"""
 
     matrix = []
@@ -85,5 +90,9 @@ def generate_vector_grid(chunks_x, chunks_y):
 
 
 if __name__ == "__main__":
-    matrix = generate_vector_grid(20, 10)
-    generate_perlin(matrix, 20)
+    chunks_x = int(sys.argv[1])
+    chunks_y = int(sys.argv[2])
+    chunk_size = int(sys.argv[3])
+    matrix = generate_vector_grid(chunks_x, chunks_y)
+    generate_perlin(matrix, chunk_size)
+
