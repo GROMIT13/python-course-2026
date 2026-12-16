@@ -94,6 +94,7 @@ while True:
     
     mouse_offset = drag_mouse(0,previous_mouse_pos)
     rotation += drag_mouse(2,previous_mouse_pos)[1]
+    #rotation += time/60
    
     uv_offset[0] += mouse_offset[0];
     uv_offset[1] -= mouse_offset[1];
