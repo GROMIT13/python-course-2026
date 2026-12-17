@@ -21,7 +21,7 @@ class Stack:
 
     def pop(self):
         if self.is_empty():
-            return IndexError("Stos jest pusty")
+            raise IndexError("Stos jest pusty")
         self.n -= 1
         data = self.items[self.n]
         self.items[self.n] = None    # usuwam referencję

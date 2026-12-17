@@ -5,7 +5,7 @@ class RandomQueue:
 
     def __init__(self, size=10):   # wersja z ograniczeniem na rozmiar
         if size <= 0:
-            raise ValueError("Stos musi być większy od 0")
+            raise ValueError("Kolejka musi być większa od 0")
         self.items = size * [None]      
         self.n = 0
         self.size = size
@@ -18,7 +18,7 @@ class RandomQueue:
 
     def remove(self):    # zwraca losowy element w czasie O(1)
         if self.is_empty():
-            return IndexError("Kolejka jest pusta")
+            raise IndexError("Kolejka jest pusta")
         self.n -= 1
         random_id = randint(0,self.n)
         self.items[random_id], self.items[self.n] = self.items[self.n], self.items[random_id]
