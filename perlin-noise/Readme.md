@@ -36,3 +36,10 @@ perlin_shader zawiera klasę PerlinNoiseShader służąca do tworzenia shaderu g
 - chunk_size: rozmiar chunku
 - rotation: obrót wszystkich wektorów o stały kąt(wartość w radianach).
 Zmienne uv_offset, resolution, chunk_size, rotation można edytować poprzez gettery i settery o tej samej nazwie. Zmienne: vector_distribution i smoothstep_func nie mogą być edytowane, należy utworzyć nowy obiekt klasy.
+
+## Bibliografia
+- [Generowanie szumu perlina](https://www.scratchapixel.com/lessons/procedural-generation-virtual-worlds/perlin-noise-part-2/perlin-noise.html)
+- [Szum perlina wikipedia](https://en.wikipedia.org/w/index.php?title=Perlin_noise&oldid=1391986398)
+- [poprawiona wersja szumu perlina](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-5-implementing-improved-perlin-noise)
+- [funkcja hashująca w użyta w shaderze](https://www.shadertoy.com/view/XlGcRh)
+- [funkcje smoothstep użyte w shaderze](https://iquilezles.org/articles/smoothsteps/)
